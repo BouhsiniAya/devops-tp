@@ -8,7 +8,7 @@ WORKDIR /app
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 RUN useradd --create-home --shell /bin/bash appuser
 COPY --from=builder /install /usr/local
-RUN pip install --no-cache-dir --upgrade pip setuptools wheel \
+RUN pip uninstall -y pip setuptools wheel \
     && rm -rf /usr/local/lib/python3.11/ensurepip
 COPY app.py .
 USER appuser
