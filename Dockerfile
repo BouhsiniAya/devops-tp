@@ -4,7 +4,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 FROM python:3.11-slim
 WORKDIR /app
-RUN pip install --no-cache-dir --upgrade "wheel>=0.46.2"
+RUN pip install --no-cache-dir --upgrade "pip" "setuptools" "wheel>=0.46.2" "jaraco.context>=6.1.0"
 # TODO 1 : créer un utilisateur non-root appuser (useradd)
 COPY --from=builder /install /usr/local
 COPY app.py .
