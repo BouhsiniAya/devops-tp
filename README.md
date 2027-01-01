@@ -102,3 +102,42 @@ terraform workspace select default
 - **Ciblage des Pull Requests (`main` vs `develop`) :** certaines PR ayant ciblé `main` au lieu de `develop`, les branches se sont temporairement désynchronisées. *Solution :* vérification systématique de `base: develop` sur les PR de fonctionnalités et resynchronisation via `origin/main`.
 - **Environnement Windows (Docker Desktop & Terraform) :** démarrage bloqué de Docker Engine sous WSL2 (résolu via `wsl --shutdown` et redémarrage) et prise en compte du `PATH` de Terraform dans les terminaux intégrés.
 - **Visibilité GHCR :** le paquet devait être passé en visibilité **Public** après la phase P5 afin que Terraform en local et le job `deploy` puissent tirer l’image sans erreur d’authentification.
+
+
+## Pipeline CI/CD
+
+![CI](https://github.com/BouhsiniAya/devops-tp/actions/workflows/ci.yml/badge.svg?branch=main)
+
+Les pull requests vers `develop` et `main` déclenchent les contrôles. Chaque push sur `main` lance aussi la publication et le déploiement de test.
+
+```mermaid
+flowchart LR
+    A[PR vers develop ou main / push sur main] --> Q[quality]
+    A --> S[security]
+    A --> T[terraform]
+    Q --> D[docker]
+    S --> D
+    D -->|push sur main| P[deploy]
+    T -->|push sur main| P
+```
+
+| Job | Rôle |
+| --- | --- |
+| quality | Ruff vérifie le code. Pytest exécute les tests avec un seuil de couverture de 70 %. Bandit examine le code Python et pip-audit contrôle les dépendances. |
+| security | Gitleaks contrôle l’historique Git. Trivy analyse les fichiers et fait échouer le job en présence de résultats HIGH ou CRITICAL. |
+| docker | Après quality et security, construit et contrôle l’image avec Trivy. Sur un push vers main, publie sur GHCR avec le SHA du commit et le tag latest. |
+| terraform | Vérifie le format et la validité de la configuration dans infra, puis lance Trivy sur cette configuration. |
+| deploy | Après docker et terraform, sur un push vers main, déploie l’image du commit, vérifie /health et lance le nettoyage même en cas d’échec. |
+
+### Vérification locale
+
+Depuis la racine du dépôt, dans un environnement Python 3.11 activé :
+
+```sh
+python -m pip install -r requirements.txt -r requirements-dev.txt pre-commit
+pre-commit install
+pre-commit run --all-files
+python -m pytest --cov=app --cov-fail-under=70
+```
+
+Dependabot propose chaque semaine les mises à jour de pip et des actions GitHub vers `develop`.
