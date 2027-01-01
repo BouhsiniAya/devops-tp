@@ -29,4 +29,5 @@ Lors de l'exercice de panne simulée le `[DATE]`, j'ai coordonné l'équipe et s
 
 ## Étudiant D — L'Architecte du Cloud (`@Amine-NAHLI`)
 
-`[À compléter par D : procédure de retour arrière Terraform avec l'image du SHA 94bab3eac2d31a5694e1ebad83b4c5d500357c02]`
+Après la simulation de panne (`up = 0` constaté dans Prometheus à 14:16) et la reprise du conteneur (`up = 1` à 14:17), j'ai guidé le retour arrière vers la release `v1.0.0` via Terraform. Après avoir vérifié le SHA exact du tag avec `git rev-list -n 1 v1.0.0` (`94bab3eac2d31a5694e1ebad83b4c5d500357c02`) et arrêté Docker Compose (`docker compose down`), j'ai exécuté depuis `infra/` les commandes `terraform init`, `terraform workspace select default` puis `terraform apply -var "image=ghcr.io/bouhsiniaya/devops-tp:94bab3eac2d31a5694e1ebad83b4c5d500357c02"` (sans préfixe `sha-`, conformément au format poussé dans GHCR par `ci.yml`). Les 3 ressources (réseau, image, conteneur) ont été recréées et l'application a répondu immédiatement sur `http://localhost:8080/health` (`{"status":"ok"}`) et `/about` (`{"team":"devops-tp"}`) à 14:19, avant le nettoyage complet par `terraform destroy` avec la même variable `image`. Ce retour arrière démontre l'intérêt d'images Docker étiquetées de façon immuable par SHA de commit combinées à une infrastructure déclarative reproductible.
+
