@@ -21,7 +21,7 @@ Lors de l'exercice de panne simulée le `01/01/2027`, j'ai coordonné l'équipe 
 
 ## Étudiant B — Le Maître des Conteneurs (`@Hatim444-prog`)
 
-`[À compléter par B : observation Docker Compose, arrêt du conteneur et vérification locale]`
+Sur mon poste, la simulation a été exécutée le 1er janvier 2027 (heures en UTC). Après `docker compose up -d`, `/health` répondait `{"status":"ok"}` sur le port 5000 et la cible `tp-app` était à `up = 1`. La commande `docker compose stop app`, lancée à 22:53:01, a arrêté proprement le conteneur `app` (code de sortie 0) à 22:53:03, tandis que Prometheus continuait de fonctionner. Le port 5000 refusait alors les connexions et Prometheus a enregistré deux collectes en échec (`up = 0`), à 22:53:06 et 22:53:11. Après `docker compose start app` à 22:53:13, la collecte de 22:53:16 est repassée à `up = 1` et `/health` répondait de nouveau. La politique `restart: unless-stopped` n'a pas relancé le conteneur, car elle ne s'applique pas après un arrêt manuel : la relance a donc dû être explicite. Après `docker compose down`, l'image de la release `v1.0.0`, désignée par son SHA, a été déployée avec Terraform : 3 ressources créées, `/health` et `/about` fonctionnels sur le port 8080 à 22:53:23, puis nettoyage par `terraform destroy`. Cet exercice montre l'intérêt de superviser l'application depuis un conteneur séparé, qui reste disponible pour détecter la panne.
 
 ## Étudiant C — Le Gardien du Pipeline (`@ghizlane27`)
 
