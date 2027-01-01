@@ -38,6 +38,29 @@ bandit -r app.py
 pip-audit -r requirements.txt
 ```
 
+## Docker
+
+### Utiliser l'image publiée (GHCR)
+
+```bash
+docker pull ghcr.io/bouhsiniaya/devops-tp:latest
+docker run --rm -p 5000:5000 ghcr.io/bouhsiniaya/devops-tp:latest
+```
+
+Sur Mac Apple Silicon, ajouter `--platform linux/amd64` aux deux commandes.
+
+Vérifier que l'application répond : <http://localhost:5000/health> doit renvoyer `{"status":"ok"}`.
+
+### Lancer l'application et Prometheus en local
+
+```bash
+docker compose up -d --build
+docker compose down
+```
+
+- Application : <http://localhost:5000>
+- Prometheus : <http://localhost:9090/targets> (la cible `tp-app` doit être `UP`)
+
 ## Infrastructure & Déploiement (Terraform)
 
 Les fichiers d’infrastructure se trouvent dans le dossier `infra/` (`main.tf`, `variables.tf`, `outputs.tf`).
