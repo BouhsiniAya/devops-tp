@@ -6,12 +6,12 @@
 
 ## Chronologie (complétée par C)
 
-| Heure | Événement | Métrique Prometheus `up` |
+| Heure UTC (poste C) | Événement | Mesure de disponibilité |
 | --- | --- | --- |
-| `[HH:MM:SS]` | Démarrage de `docker compose up --build -d` | `1` |
-| `[HH:MM:SS]` | Panne simulée (`docker compose stop app`) annoncée par B | `0` |
-| `[HH:MM:SS]` | Relance (`docker compose start app`) annoncée par A | `1` |
-| `[HH:MM:SS]` | Retour arrière Terraform avec l'image du SHA `v1.0.0` | `/health` OK |
+| 15:56:40 | Vérification de la pile avec `docker compose up --build -d` | `1` à 15:56:41 |
+| 15:57:08 | Arrêt local avec `docker compose stop app` | `0` à 15:57:11, confirmé à 15:57:19 |
+| 15:57:19 | Relance avec `docker compose start app` | `1` à 15:57:21 |
+| 15:57:48 | Déploiement Terraform de l’image du SHA de `v1.0.0` | `/health` et `/about` sur le port 8080 ont répondu HTTP 200 à 15:58:00 |
 
 ---
 
@@ -25,7 +25,7 @@ Lors de l'exercice de panne simulée le `01/01/2027`, j'ai coordonné l'équipe 
 
 ## Étudiant C — Le Gardien du Pipeline (`@ghizlane27`)
 
-`[À compléter par C : relevé des heures et observation de la métrique up dans Prometheus (1 -> 0 -> 1)]`
+Sur mon poste, j’ai suivi la cible `app:5000` avec la requête `up{job="tp-app"}`. Les heures du tableau correspondent à mon exécution locale du 1er janvier 2027 en UTC. Prometheus a enregistré deux échecs de collecte consécutifs, à 15:57:11 et à 15:57:16. Après la relance, la première collecte réussie à 15:57:21 a confirmé le retour de la cible. Environ dix secondes séparent le premier échec du retour à 1, avec une collecte toutes les cinq secondes. J’ai ensuite vérifié la réponse `{"status":"ok"}` de `/health` après le retour arrière Terraform, puis nettoyé les trois ressources de test.
 
 ## Étudiant D — L'Architecte du Cloud (`@Amine-NAHLI`)
 
