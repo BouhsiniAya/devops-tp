@@ -2,7 +2,7 @@
 
 - **Version concernée** : `v1.0.0`
 - **SHA de la release** : `94bab3eac2d31a5694e1ebad83b4c5d500357c02`
-- **Date** : `[À COMPLÉTER]`
+- **Date** : `01/01/2027`
 
 ## Chronologie (complétée par C)
 
@@ -17,7 +17,7 @@
 
 ## Étudiant A — Le Capitaine (`@BouhsiniAya`)
 
-Lors de l'exercice de panne simulée le `[DATE]`, j'ai coordonné l'équipe et suivi la chronologie des opérations depuis le dépôt Git. Après l'arrêt du service `app` annoncé par B (`docker compose stop app` à `[HEURE_PANNE]`) et la confirmation du passage de la métrique `up` à `0` dans Prometheus par C, j'ai lancé la procédure de reprise à `[HEURE_RELANCE]` avec `docker compose start app`. Le retour à `up = 1` a été confirmé à `[HEURE_RETOUR]`. Cette simulation a montré l'importance de la supervision (`up`), de la protection des branches et d'une procédure claire de retour arrière via Terraform.
+Lors de l'exercice de panne simulée le `01/01/2027`, j'ai coordonné l'équipe et suivi la chronologie des opérations depuis le dépôt Git. Après l'arrêt du service `app` annoncé par B (`docker compose stop app`, `up = 0` constaté à `14:16`) et la confirmation du passage de la métrique `up` à `0` dans Prometheus par C, j'ai lancé la procédure de reprise avec `docker compose start app`. Le retour à `up = 1` a été confirmé à `14:17`. Cette simulation a montré l'importance de la supervision (`up`), de la protection des branches et d'une procédure claire de retour arrière via Terraform.
 
 ## Étudiant B — Le Maître des Conteneurs (`@Hatim444-prog`)
 
